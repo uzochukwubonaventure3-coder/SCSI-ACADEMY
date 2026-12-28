@@ -1,29 +1,14 @@
 'use client'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { X, Image as ImageIcon } from 'lucide-react'
-import axios from 'axios'
-
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
-
-interface GalleryImage {
-  id: number; title: string; image_url: string; alt_text: string; category: string; created_at: string
-}
+import { communityPhotos, type CommunityPhoto } from '@/lib/communityGallery'
 
 export default function GalleryPage() {
-  const [images,   setImages]   = useState<GalleryImage[]>([])
   const [filter,   setFilter]   = useState('All')
-  const [lightbox, setLightbox] = useState<GalleryImage | null>(null)
-  const [loading,  setLoading]  = useState(true)
+  const [lightbox, setLightbox] = useState<CommunityPhoto | null>(null)
 
-  useEffect(() => {
-    axios.get(`${API}/api/gallery`)
-      .then(r => { if (r.data.success) setImages(r.data.data) })
-      .catch(() => {})
-      .finally(() => setLoading(false))
-  }, [])
-
-  const categories = ['All', ...Array.from(new Set(images.map(i => i.category).filter(Boolean)))]
-  const filtered   = filter === 'All' ? images : images.filter(i => i.category === filter)
+  const categories = ['All', ...Array.from(new Set(communityPhotos.map(i => i.category)))]
+  const filtered   = filter === 'All' ? communityPhotos : communityPhotos.filter(i => i.category === filter)
 
   // Split images into 3 columns for true masonry
   const cols = [0, 1, 2].map(ci => filtered.filter((_, idx) => idx % 3 === ci))
@@ -44,7 +29,7 @@ export default function GalleryPage() {
       </section>
 
       {/* Filter */}
-      <section style={{ background: 'var(--bg-1)', borderBottom: '1px solid var(--border)', padding: '1rem 1.25rem', position: 'sticky', top: 0, zIndex: 10, backdropFilter: 'blur(12px)' }}>
+      <section style={{ background: 'var(--bg-1)', borderBottom: '1px solid var(--border)', padding: '1rem 1.25rem', position: 'sticky', top: '5rem', zIndex: 10, backdropFilter: 'blur(12px)' }}>
         <div className="wrap" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
           {categories.map(cat => (
             <button key={cat} onClick={() => setFilter(cat)}
@@ -58,15 +43,7 @@ export default function GalleryPage() {
       {/* Gallery */}
       <section style={{ background: 'var(--bg-0)', padding: '2rem 0 4rem' }}>
         <div className="wrap">
-          {loading && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '0.75rem' }}>
-              {Array(9).fill(0).map((_,i) => (
-                <div key={i} className="skeleton" style={{ borderRadius: '12px', height: `${160 + (i%3)*80}px` }}/>
-              ))}
-            </div>
-          )}
-
-          {!loading && filtered.length === 0 && (
+          {filtered.length === 0 && (
             <div style={{ textAlign: 'center', padding: '5rem 2rem' }}>
               <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'var(--bg-2)', border: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem' }}>
                 <ImageIcon size={24} color="rgba(201,162,75,0.4)"/>
@@ -78,7 +55,7 @@ export default function GalleryPage() {
             </div>
           )}
 
-          {!loading && filtered.length > 0 && (
+          {filtered.length > 0 && (
             <>
               {/* Mobile: 2 columns */}
               <div className="gallery-mobile" style={{ display: 'none', gridTemplateColumns: '1fr 1fr', gap: '0.625rem' }}>
@@ -125,6 +102,7 @@ export default function GalleryPage() {
       <style>{`
         .skeleton{background:linear-gradient(90deg,var(--bg-2) 25%,var(--bg-3) 50%,var(--bg-2) 75%);background-size:200% 100%;animation:shimmer 1.5s ease infinite}
         @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+        .gallery-photo-card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
         @media(max-width:640px){
           .gallery-desktop{display:none!important}
           .gallery-mobile{display:grid!important}
@@ -134,18 +112,19 @@ export default function GalleryPage() {
   )
 }
 
-function GalleryCard({ img, onClick }: { img: GalleryImage; onClick: () => void }) {
+function GalleryCard({ img, onClick }: { img: CommunityPhoto; onClick: () => void }) {
   const [loaded, setLoaded] = useState(false)
   return (
-    <div onClick={onClick}
-      style={{ borderRadius: '12px', overflow: 'hidden', cursor: 'zoom-in', position: 'relative', background: 'var(--bg-2)', border: '1px solid var(--border)', transition: 'transform 0.25s, box-shadow 0.25s' }}
+    <button type="button" className="gallery-photo-card" onClick={onClick} aria-label={`View photo: ${img.title}`}
+      style={{ display: 'block', width: '100%', padding: 0, textAlign: 'left', color: 'inherit', font: 'inherit', borderRadius: '12px', overflow: 'hidden', cursor: 'zoom-in', position: 'relative', background: 'var(--bg-2)', border: '1px solid var(--border)', transition: 'transform 0.25s, box-shadow 0.25s' }}
       onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.01)'; e.currentTarget.style.boxShadow = '0 12px 36px rgba(0,0,0,0.3)' }}
       onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; e.currentTarget.style.boxShadow = 'none' }}>
       {!loaded && <div className="skeleton" style={{ position: 'absolute', inset: 0, borderRadius: '12px' }}/>}
       <img
         src={img.image_url}
         alt={img.alt_text || img.title}
-        loading="lazy"
+        loading={img.id === 1 ? 'eager' : 'lazy'}
+        fetchPriority={img.id === 1 ? 'high' : 'auto'}
         onLoad={() => setLoaded(true)}
         style={{ width: '100%', display: 'block', opacity: loaded ? 1 : 0, transition: 'opacity 0.4s ease' }}
       />
@@ -158,6 +137,6 @@ function GalleryCard({ img, onClick }: { img: GalleryImage; onClick: () => void 
           {img.category && <p style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--gold)' }}>{img.category}</p>}
         </div>
       </div>
-    </div>
+    </button>
   )
 }

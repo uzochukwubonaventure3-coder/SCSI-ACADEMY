@@ -3,7 +3,6 @@ import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { Menu, X, Sun, Moon, Settings, LogOut, User, Bell } from 'lucide-react'
-import axios from 'axios'
 import { useTheme } from '@/hooks/useTheme'
 import { useAccess } from '@/hooks/useAccess'
 import { useExpiry } from '@/hooks/useExpiry'
@@ -12,23 +11,19 @@ const links = [
   { href:'/',         label:'Home'     },
   { href:'/about',    label:'About'    },
   { href:'/services', label:'Services' },
-  { href:'/content',  label:'Content'  },
   { href:'/gallery',  label:'Gallery'  },
   { href:'/contact',  label:'Contact'  },
 ]
-
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [visible,  setVisible]  = useState(true)
   const [mob,      setMob]      = useState(false)
   const [userMenu, setUserMenu] = useState(false)
-  const [unreadCount, setUnreadCount] = useState(0)
   const lastY = useRef(0)
   const path  = usePathname()
   const { toggleTheme, isDark } = useTheme()
-  const { hasAccess, user, logout, token } = useAccess()
+  const { hasAccess, user, logout } = useAccess()
   const { label: expiryLabel, urgency } = useExpiry(user?.expiresAt)
   const router = useRouter()
 
@@ -44,45 +39,6 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => { setMob(false); setUserMenu(false) }, [path])
-
-  useEffect(() => {
-    if (!hasAccess) {
-      setUnreadCount(0)
-      return
-    }
-
-    let cancelled = false
-
-    const loadUnreadCount = async () => {
-      const authToken = token || (typeof window !== 'undefined' ? localStorage.getItem('scsi_access_token') : '') || ''
-      if (!authToken) {
-        if (!cancelled) setUnreadCount(0)
-        return
-      }
-
-      try {
-        const { data } = await axios.get(`${API}/api/notifications/unread-count`, {
-          headers: { Authorization: `Bearer ${authToken}` },
-        })
-        if (!cancelled && data.success) {
-          setUnreadCount(Number(data.unread) || 0)
-        }
-      } catch {
-        if (!cancelled) setUnreadCount(0)
-      }
-    }
-
-    loadUnreadCount()
-    const interval = window.setInterval(loadUnreadCount, 30000)
-    const onFocus = () => { void loadUnreadCount() }
-    window.addEventListener('focus', onFocus)
-
-    return () => {
-      cancelled = true
-      window.clearInterval(interval)
-      window.removeEventListener('focus', onFocus)
-    }
-  }, [hasAccess, path, token])
 
   // Close user menu on outside click
   useEffect(() => {
@@ -107,13 +63,13 @@ export default function Navbar() {
             {/* Logo */}
             <Link href="/" style={{ textDecoration:'none', flexShrink:0 }}>
               <div>
-                <span style={{ fontFamily:'var(--font-serif)', fontSize:'1.1875rem', fontWeight:700, color:'var(--gold)', display:'block', lineHeight:1 }}>SCSI</span>
-                <span style={{ fontFamily:'var(--font-sans)', fontSize:'0.5rem', fontWeight:600, color:'var(--txt-3)', letterSpacing:'0.22em', textTransform:'uppercase' }}>Academy</span>
+                <span style={{ fontFamily:'var(--font-serif)', fontSize:'1.3125rem', fontWeight:700, color:'var(--gold)', display:'block', lineHeight:1 }}>SCSI</span>
+                <span style={{ fontFamily:'var(--font-sans)', fontSize:'0.55rem', fontWeight:600, color:'var(--txt-2)', letterSpacing:'0.22em', textTransform:'uppercase', marginTop:'0.2rem', display:'block' }}>Academy</span>
               </div>
             </Link>
 
             {/* Desktop nav */}
-            <nav className="show-md" style={{ display:'flex', alignItems:'center', gap:'1.5rem' }}>
+            <nav className="nav-desktop-links" aria-label="Main navigation">
               {links.map(l => (
                 <Link key={l.href} href={l.href} className={`nl${isOn(l.href)?' on':''}`}>{l.label}</Link>
               ))}
@@ -128,9 +84,9 @@ export default function Navbar() {
                     {user?.avatarUrl
                       ? <img src={user.avatarUrl} alt="avatar" style={{ width:'22px', height:'22px', borderRadius:'50%', objectFit:'cover', flexShrink:0 }}/>
                       : <div style={{ width:'22px', height:'22px', borderRadius:'50%', background:'var(--gold-dim)', border:'1px solid rgba(201,162,75,0.3)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, fontSize:'0.65rem' }}>👤</div>}
-                    {unreadCount > 0 && (
+                    {false && (
                       <span style={{ position:'absolute', top:'-0.25rem', left:'0.9rem', minWidth:'16px', height:'16px', padding:'0 0.25rem', borderRadius:'999px', background:'#d64545', color:'white', fontSize:'0.62rem', fontWeight:800, display:'flex', alignItems:'center', justifyContent:'center', lineHeight:1 }}>
-                        {unreadCount > 99 ? '99+' : unreadCount}
+                        0
                       </span>
                     )}
                     <span className="show-md" style={{ maxWidth:'80px', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap', fontSize:'0.8rem' }}>
@@ -156,7 +112,7 @@ export default function Navbar() {
                         { icon:<Settings size={14}/>, label:'Settings', href:'/settings?tab=appearance' },
                         {
                           icon:<Bell size={14}/>,
-                          label: unreadCount > 0 ? `Notifications (${unreadCount > 99 ? '99+' : unreadCount})` : 'Notifications',
+                          label: 'Notifications',
                           href:'/notifications',
                         },
                       ].map(item => (
@@ -178,15 +134,12 @@ export default function Navbar() {
                   )}
                 </div>
               ) : (
-                <>
-                  <Link href="/login"  className="btn btn-ghost btn-sm show-md">Member Login</Link>
-                  <Link href="/signup" className="btn btn-gold  btn-sm show-md">Pay & Get Access</Link>
-                </>
+                <a href="https://wa.me/2349018053015?text=Hello%20SCSI%20Academy%2C%20I%27d%20like%20to%20book%20a%20session." target="_blank" rel="noopener noreferrer" className="btn btn-gold btn-sm nav-desktop-cta">Book a session</a>
               )}
-              <button onClick={toggleTheme} className="btn btn-icon" aria-label="Theme">
+              <button onClick={toggleTheme} className="btn btn-icon theme-toggle" aria-label="Theme">
                 {isDark ? <Sun size={15}/> : <Moon size={15}/>}
               </button>
-              <button onClick={() => setMob(!mob)} className="btn btn-icon hide-md" aria-label="Menu">
+              <button onClick={() => setMob(!mob)} className="btn btn-icon nav-mobile-toggle" aria-label={mob ? 'Close menu' : 'Open menu'} aria-expanded={mob} aria-controls="mobile-navigation">
                 {mob ? <X size={17}/> : <Menu size={17}/>}
               </button>
             </div>
@@ -195,8 +148,9 @@ export default function Navbar() {
       </header>
 
       {/* Mobile menu - full screen, uses CSS vars so light/dark both work */}
-      <div className={`mob-menu ${mob ? 'show' : 'hide'}`}>
+      <nav id="mobile-navigation" aria-label="Mobile navigation" className={`mob-menu ${mob ? 'show' : 'hide'}`}>
         <button onClick={() => setMob(false)}
+          aria-label="Close menu"
           style={{ position:'absolute', top:'1.25rem', right:'1.25rem', width:'42px', height:'42px', borderRadius:'var(--radius-sm)', border:'1px solid var(--border)', background:'var(--bg-2)', color:'var(--txt-2)', display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer' }}>
           <X size={18}/>
         </button>
@@ -230,13 +184,10 @@ export default function Navbar() {
               <button onClick={handleLogout} className="btn btn-ghost" style={{ color:'#e07070', borderColor:'rgba(220,60,60,0.3)' }}>Sign Out</button>
             </>
           ) : (
-            <>
-              <Link href="/login"  className="btn btn-ghost" style={{ color:'var(--txt-1)' }}>Member Login</Link>
-              <Link href="/signup" className="btn btn-gold">Pay & Get Access</Link>
-            </>
+            <a href="https://wa.me/2349018053015?text=Hello%20SCSI%20Academy%2C%20I%27d%20like%20to%20book%20a%20session." target="_blank" rel="noopener noreferrer" className="btn btn-gold">Book a session</a>
           )}
         </div>
-      </div>
+      </nav>
     </>
   )
 }

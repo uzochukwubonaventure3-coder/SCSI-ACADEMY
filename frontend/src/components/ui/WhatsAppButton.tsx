@@ -2,13 +2,11 @@
 import { useState, useEffect } from 'react'
 
 export default function WhatsAppButton() {
-  const [visible, setVisible] = useState(false)
-  const [pulse,   setPulse]   = useState(true)
+  const [pulse, setPulse] = useState(true)
 
   useEffect(() => {
-    const t = setTimeout(() => setVisible(true), 2000)
     const p = setTimeout(() => setPulse(false), 7000)
-    return () => { clearTimeout(t); clearTimeout(p) }
+    return () => clearTimeout(p)
   }, [])
 
   return (
@@ -18,13 +16,16 @@ export default function WhatsAppButton() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
+        className="wa-button"
         style={{
           position: 'fixed',
           bottom: '1.5rem',
           right: '1.5rem',
-          zIndex: 999,
-          width: '56px',
-          height: '56px',
+          zIndex: 1000,
+          width: '60px',
+          height: '60px',
+          minWidth: '60px',
+          minHeight: '60px',
           borderRadius: '50%',
           background: '#25D366',
           display: 'flex',
@@ -32,8 +33,8 @@ export default function WhatsAppButton() {
           justifyContent: 'center',
           boxShadow: '0 4px 20px rgba(37,211,102,0.45)',
           transition: 'transform 0.25s ease, box-shadow 0.25s ease, opacity 0.4s ease',
-          opacity: visible ? 1 : 0,
-          transform: visible ? 'scale(1)' : 'scale(0.5)',
+          opacity: 1,
+          transform: 'scale(1)',
           textDecoration: 'none',
         }}
         onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.12)'; e.currentTarget.style.boxShadow = '0 6px 28px rgba(37,211,102,0.6)' }}
@@ -49,12 +50,21 @@ export default function WhatsAppButton() {
         </svg>
       </a>
       {/* Tooltip */}
-      {visible && (
-        <div style={{ position: 'fixed', bottom: '5rem', right: '1.25rem', zIndex: 998, background: 'rgba(8,5,6,0.92)', border: '1px solid rgba(37,211,102,0.25)', borderRadius: '8px', padding: '0.5rem 0.875rem', fontSize: '0.75rem', color: '#F0E6D0', fontWeight: 500, whiteSpace: 'nowrap', opacity: pulse ? 1 : 0, transition: 'opacity 1.5s ease', pointerEvents: 'none' }}>
+      {pulse && (
+        <div className="wa-tooltip" style={{ position: 'fixed', bottom: '5rem', right: '1.25rem', zIndex: 998, background: 'rgba(8,5,6,0.92)', border: '1px solid rgba(37,211,102,0.25)', borderRadius: '8px', padding: '0.5rem 0.875rem', fontSize: '0.75rem', color: '#F0E6D0', fontWeight: 500, whiteSpace: 'nowrap', opacity: pulse ? 1 : 0, transition: 'opacity 1.5s ease', pointerEvents: 'none' }}>
           💬 Chat with Coach Precious
         </div>
       )}
-      <style>{`@keyframes waPulse { 0%{transform:scale(1);opacity:1} 100%{transform:scale(1.6);opacity:0} }`}</style>
+      <style>{`
+        @keyframes waPulse { 0%{transform:scale(1);opacity:1} 100%{transform:scale(1.6);opacity:0} }
+        @media(max-width:767px){
+          .wa-button{width:60px!important;height:60px!important;min-width:60px!important;min-height:60px!important;right:max(1rem,env(safe-area-inset-right))!important;bottom:max(1rem,env(safe-area-inset-bottom))!important}
+          .wa-button svg{width:26px!important;height:26px!important}
+          .wa-tooltip{display:none!important}
+        }
+        .wa-button:focus-visible{outline:3px solid white;outline-offset:4px}
+        @media(prefers-reduced-motion:reduce){.wa-button{transition:none!important}.wa-button span{animation:none!important}}
+      `}</style>
     </>
   )
 }

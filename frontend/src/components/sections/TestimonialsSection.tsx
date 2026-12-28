@@ -1,9 +1,5 @@
 'use client'
-import { useState, useEffect } from 'react'
 import { Quote, Star } from 'lucide-react'
-import axios from 'axios'
-
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
 
 interface Testimonial {
   id: number; name: string; role: string; quote: string; approved: boolean
@@ -29,14 +25,7 @@ const fallbacks: Testimonial[] = [
 ]
 
 export default function TestimonialsSection() {
-  const [testimonials, setTestimonials] = useState<Testimonial[]>(fallbacks)
-
-  useEffect(() => {
-    axios.get(`${API}/api/testimonials?approved=true`).then(r => {
-      const data = r.data?.data
-      if (Array.isArray(data) && data.length >= 3) setTestimonials(data)
-    }).catch(() => {})
-  }, [])
+  const testimonials = fallbacks
 
   // Duplicate for seamless loop
   const doubled = [...testimonials, ...testimonials]
@@ -52,14 +41,18 @@ export default function TestimonialsSection() {
       </div>
 
       {/* Left + Right gradient masks */}
-      <div style={{ position: 'absolute', top: 0, left: 0, bottom: 0, width: '120px', background: 'linear-gradient(to right, var(--bg-1), transparent)', zIndex: 2, pointerEvents: 'none' }}/>
-      <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: '120px', background: 'linear-gradient(to left, var(--bg-1), transparent)', zIndex: 2, pointerEvents: 'none' }}/>
+      <div className="testimonial-mask" aria-hidden="true" style={{ position: 'absolute', top: 0, left: 0, bottom: 0, width: '120px', background: 'linear-gradient(to right, var(--bg-1), transparent)', zIndex: 2, pointerEvents: 'none' }}/>
+      <div className="testimonial-mask" aria-hidden="true" style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: '120px', background: 'linear-gradient(to left, var(--bg-1), transparent)', zIndex: 2, pointerEvents: 'none' }}/>
 
       {/* Scrolling track */}
-      <div className="marquee-viewport" style={{ overflow: 'hidden', width: '100%' }}>
+      <div className="marquee-viewport" role="region" aria-label="Client testimonials" tabIndex={0} style={{ overflow: 'hidden', width: '100%' }}>
         <div className="marquee-track">
           {doubled.map((t, i) => (
-            <div key={`${t.id}-${i}`} className="marquee-card">
+            <div
+              key={`${t.id}-${i}`}
+              className={`marquee-card${i >= testimonials.length ? ' marquee-card-duplicate' : ''}`}
+              aria-hidden={i >= testimonials.length}
+            >
               {/* Stars */}
               <div style={{ display: 'flex', gap: '0.25rem', marginBottom: '1rem' }}>
                 {Array(5).fill(0).map((_,si) => (
@@ -97,9 +90,13 @@ export default function TestimonialsSection() {
         .marquee-viewport:hover .marquee-track {
           animation-play-state: paused;
         }
+        .marquee-viewport:focus-visible {
+          outline: 2px solid var(--gold);
+          outline-offset: -2px;
+        }
         @keyframes marqueeScroll {
           from { transform: translateX(0); }
-          to   { transform: translateX(-50%); }
+          to   { transform: translateX(calc(-50% - 0.625rem)); }
         }
         .marquee-card {
           width: 320px;
@@ -120,8 +117,21 @@ export default function TestimonialsSection() {
           border-color: rgba(201,162,75,0.3);
         }
         @media(max-width:640px){
-          .marquee-track { animation-duration: 30s; }
-          .marquee-card  { width: 260px; padding: 1.25rem; }
+          .testimonial-mask { display: none; }
+          .marquee-viewport {
+            overflow: hidden !important;
+            padding: 0 1.25rem 0.25rem;
+          }
+          .marquee-track { animation-duration: 32s; }
+          .marquee-card {
+            width: min(82vw, 340px);
+            padding: 1.25rem;
+          }
+        }
+        @media(prefers-reduced-motion: reduce){
+          .marquee-track { animation: none; }
+          .marquee-viewport { overflow-x: auto; scroll-snap-type: x mandatory; }
+          .marquee-card { scroll-snap-align: start; }
         }
       `}</style>
     </section>

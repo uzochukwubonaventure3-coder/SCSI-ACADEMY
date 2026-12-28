@@ -99,11 +99,11 @@ function NotifCard({
           </span>
           <span style={{ fontSize:'0.68rem', color:'var(--txt-3)', marginLeft:'auto', flexShrink:0 }}>{timeAgo(n.created_at)}</span>
         </div>
-        <p style={{ fontWeight: n.is_read ? 500 : 700, fontSize:'0.9rem', color:'var(--txt-1)', marginBottom: n.body ? '0.25rem' : 0, lineHeight:1.4 }}>
+        <p style={{         fontWeight: n.is_read ? 500 : 700, fontSize:'0.9rem', color:'var(--txt-1)', marginBottom: n.body ? '0.25rem' : 0, lineHeight:1.4, overflowWrap:'anywhere' }}>
           {n.title}
         </p>
         {n.body && (
-          <p style={{ fontSize:'0.8rem', color:'var(--txt-2)', lineHeight:1.6 }} dangerouslySetInnerHTML={{ __html: n.body }}/>
+          <p style={{ fontSize:'0.8rem', color:'var(--txt-2)', lineHeight:1.6, overflowWrap:'anywhere' }} dangerouslySetInnerHTML={{ __html: n.body }}/>
         )}
         {isLinkable && (
           <Link

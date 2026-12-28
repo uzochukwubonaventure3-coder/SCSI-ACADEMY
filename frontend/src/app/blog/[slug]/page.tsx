@@ -60,7 +60,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
   return (
     <main>
       {/* Hero */}
-      <section style={{ paddingTop: '140px', paddingBottom: '4rem', paddingLeft: '1.5rem', paddingRight: '1.5rem', background: 'linear-gradient(180deg, #1A0808 0%, var(--bg-0) 100%)', borderBottom: '1px solid var(--border)' }}>
+      <section className="blog-post-hero" style={{ paddingTop: '140px', paddingBottom: '4rem', paddingLeft: '1.5rem', paddingRight: '1.5rem', background: 'linear-gradient(180deg, #1A0808 0%, var(--bg-0) 100%)', borderBottom: '1px solid var(--border)' }}>
         <div style={{ maxWidth: '780px', margin: '0 auto' }}>
           <Link href="/blog" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--txt-3)', textDecoration: 'none', fontSize: '0.8rem', letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 600, marginBottom: '2rem' }}>
             <ArrowLeft size={13} /> Back to Blog
@@ -97,6 +97,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           <img
             src={post.cover_image}
             alt={post.title}
+            className="blog-cover-image"
             style={{ width: '100%', height: '400px', objectFit: 'cover', border: '1px solid var(--border)', borderRadius: '0 0 12px 12px', display: 'block' }}
           />
         </div>
@@ -106,6 +107,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
       <section style={{ padding: '4rem 1.5rem 6rem', background: 'var(--bg-0)' }}>
         <div style={{ maxWidth: '780px', margin: '0 auto' }}>
           <div
+            className="blog-article-body"
             style={{ color: 'var(--txt-2)', fontSize: '1.0625rem', lineHeight: 1.9 }}
             dangerouslySetInnerHTML={{ __html: post.content.replace(/\n/g, '<br/>') }}
           />

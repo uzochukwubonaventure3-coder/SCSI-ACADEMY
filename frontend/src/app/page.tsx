@@ -1,19 +1,20 @@
 'use client'
 import HeroSection from '@/components/sections/HeroSection'
-import StatsSection from '@/components/sections/StatsSection'
 import PhilosophySection from '@/components/sections/PhilosophySection'
 import ServicesPreview from '@/components/sections/ServicesPreview'
+import GalleryPreview from '@/components/sections/GalleryPreview'
 import TestimonialsSection from '@/components/sections/TestimonialsSection'
-import RefineryBanner from '@/components/sections/RefineryBanner'
+import PartnershipSection from '@/components/sections/PartnershipSection'
+
 export default function HomePage() {
   return (
     <>
-      <HeroSection/>
-      <StatsSection/>
-      <PhilosophySection/>
-      <ServicesPreview/>
-      <TestimonialsSection/>
-      <RefineryBanner/>
+      <HeroSection />
+      <PhilosophySection />
+      <ServicesPreview />
+      <GalleryPreview />
+      <TestimonialsSection />
+      <PartnershipSection />
     </>
   )
 }

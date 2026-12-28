@@ -7,79 +7,17 @@ import {
   Clock, MessageCircle
 } from 'lucide-react'
 
-// ── Coaching plans ────────────────────────────────────────────────────
+// SCSI offers one public mentorship option at ₦10,000.
 const plans = [
   {
-    id: 'academy',
-    name: 'SCSI Mentorship Academy',
-    price: 15000,
-    duration: '2 Months',
-    tag: null,
-    savingsBadge: null,
-    target: 'Those looking for community, structure, and foundational growth.',
-    icon: <Users size={24}/>,
-    accentColor: '#5B5BD6',
+    id: 'academy', name: 'SCSI Mentorship', price: 10000,
+    duration: '1 Month', tag: 'Mentorship', savingsBadge: null,
+    target: 'For students and emerging leaders seeking structure, coaching and community.',
+    icon: <Users size={24}/>, accentColor: '#C9A24B',
     features: [
-      { title: 'The Blueprint for Growth', body: 'Step-by-step curriculum designed to move you from confusion to a clear, actionable life vision.' },
-      { title: 'Power of Community', body: 'Join a circle of high-achievers who provide the accountability and support you have been missing.' },
-      { title: 'Direct Access to Coach Precious', body: 'Weekly group coaching sessions where your specific questions get professional, mindset-shifting answers.' },
-      { title: 'Resource Library', body: 'Immediate access to exclusive worksheets, recordings, and tools you can keep and use for a lifetime.' },
-      { title: 'The "Academy Edge"', body: 'A certificate of completion that marks your transition from a mediocre mindset to a strategic thinker.' },
-    ],
-  },
-  {
-    id: '1on1-monthly',
-    name: 'One-on-One Mentorship',
-    price: 15000,
-    duration: '1 Month',
-    tag: 'Deep Dive',
-    savingsBadge: null,
-    target: 'The "Deep Dive" starter — someone who needs immediate, personalized focus.',
-    icon: <Brain size={24}/>,
-    accentColor: '#C9A24B',
-    features: [
-      { title: 'Personalized Life Audit', body: 'We tear down your current habits and rebuild a custom daily routine that actually serves your goals.' },
-      { title: '100% Focused Attention', body: 'No crowds. A private safe space to discuss deep-seated issues that are holding you back.' },
-      { title: 'Rapid Problem Solving', body: 'Got a specific crisis? We use this month to tackle your biggest current obstacle and provide an immediate solution.' },
-      { title: 'Weekly Action Plans', body: 'Receive a personalized homework sheet every week to ensure you are executing, not just talking.' },
-      { title: 'The Confidence Boost', body: 'Experience an immediate shift in self-worth that will make you show up differently in your career and relationships.' },
-    ],
-  },
-  {
-    id: '1on1-3months',
-    name: 'One-on-One Coaching',
-    price: 40000,
-    duration: '3 Months',
-    tag: 'Consistency',
-    savingsBadge: 'Save ₦5,000',
-    target: 'The "Consistency" seeker — someone ready for real habit transformation.',
-    icon: <Zap size={24}/>,
-    accentColor: '#50c880',
-    features: [
-      { title: 'Subconscious Reengineering', body: 'Three months is where we actually rewire your brain for long-term success — not just a start.' },
-      { title: 'Mid-Point Evaluation', body: 'A comprehensive review at week 6 to measure progress and pivot your strategy for maximum results.' },
-      { title: 'Crisis Management Support', body: 'On-demand guidance via chat for those moments when life happens and you need a coach\'s perspective now.' },
-      { title: 'Relationship & Career Alignment', body: 'We ensure your internal growth is reflecting in your external success and income.' },
-      { title: 'The Habit Lock', body: 'By day 90, your new high-performance habits will be on autopilot — no more struggling to stay disciplined.' },
-    ],
-  },
-  {
-    id: '1on1-6months',
-    name: 'One-on-One Coaching',
-    price: 60000,
-    duration: '6 Months',
-    tag: 'Legacy Builder',
-    savingsBadge: 'BEST VALUE — Save 33%',
-    isBestValue: true,
-    target: 'The "Legacy" builder — total life transformation and architectural mastery.',
-    icon: <Crown size={24}/>,
-    accentColor: '#E89B1A',
-    features: [
-      { title: 'Total Identity Shift', body: 'This is a rebirth. Six months ensuring the "old you" is completely replaced by a visionary leader.' },
-      { title: 'Architectural Life Planning', body: 'We build a 2-year and 5-year roadmap for your business, career, and personal life with professional precision.' },
-      { title: 'Elite VIP Access', body: 'Priority scheduling and first-look access to all new SCSI programs, events, and materials before the public.' },
-      { title: 'The Parenting Repair', body: 'Extended time to deeply heal from incorrect parenting, ensuring you don\'t pass those patterns forward.' },
-      { title: 'Permanent Mastery', body: 'At this level, you don\'t just learn — you become a master of your own mind. You will be unrecognizable.' },
+      { title: 'Personalized Growth', body: 'Coaching built around your goals, habits and current challenges.' },
+      { title: 'Community Support', body: 'Learn and grow alongside a focused circle of students and leaders.' },
+      { title: 'Practical Resources', body: 'Access curriculum, guidance and tools for consistent progress.' },
     ],
   },
 ]
@@ -97,7 +35,7 @@ const services = [
 const naira = (n: number) => `₦${n.toLocaleString('en-NG')}`
 
 export default function ServicesPage() {
-  const [activeTab, setActiveTab] = useState<'plans' | 'services'>('plans')
+  const [activeTab, setActiveTab] = useState<'plans' | 'services'>('services')
 
   return (
     <>
@@ -112,18 +50,9 @@ export default function ServicesPage() {
             At SCSI Academy, we don't provide "advice"; we provide Architectural Solutions — precision-engineered to move you from effort to results.
           </p>
 
-          {/* Tab selector */}
-          <div style={{ display: 'flex', gap: '0.5rem', padding: '0.375rem', background: 'var(--bg-2)', border: '1px solid var(--border)', borderRadius: '12px', width: 'fit-content' }}>
-            {[
-              { id: 'plans', label: '💼 Coaching Plans & Pricing' },
-              { id: 'services', label: '🔧 All Services' },
-            ].map(tab => (
-              <button key={tab.id} onClick={() => setActiveTab(tab.id as 'plans' | 'services')}
-                style={{ padding: '0.625rem 1.25rem', borderRadius: '8px', border: 'none', background: activeTab === tab.id ? 'var(--gold)' : 'transparent', color: activeTab === tab.id ? '#080506' : 'var(--txt-2)', fontFamily: 'var(--font-sans)', fontSize: '0.875rem', fontWeight: activeTab === tab.id ? 700 : 500, cursor: 'pointer', transition: 'all 0.2s', whiteSpace: 'nowrap' }}>
-                {tab.label}
-              </button>
-            ))}
-          </div>
+          <a href="https://wa.me/2349018053015?text=Hello%20SCSI%20Academy%2C%20I%27d%20like%20to%20join%20the%20mentorship%20program%20for%20N10%2C000." target="_blank" rel="noopener noreferrer" className="btn btn-gold" style={{ textDecoration: 'none' }}>
+            Book a session — ₦10,000
+          </a>
         </div>
       </section>
 

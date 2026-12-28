@@ -253,7 +253,7 @@ function BlogManager({token,toast}:{token:string;toast:ReturnType<typeof useToas
       {showForm && (
         <div style={{background:'var(--bg-1)',border:'1px solid var(--border)',borderRadius:'var(--radius-xl)',padding:'1.75rem',marginBottom:'1.75rem',display:'flex',flexDirection:'column',gap:'1.125rem',animation:'fadeUp 0.3s ease both'}}>
           <h3 style={{fontFamily:'var(--font-serif)',fontSize:'1.0625rem',fontWeight:700}}>{editing?'Edit Post':'New Post'}</h3>
-          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1rem'}}>
+          <div className="admin-form-grid" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1rem'}}>
             <div className="fgroup">
               <label className="fl">Title</label>
               <input value={form.title} className="fi" placeholder="Post title" onChange={e=>setForm(p=>({...p,title:e.target.value,slug:editing?p.slug:slug(e.target.value)}))}/>
@@ -292,7 +292,7 @@ function BlogManager({token,toast}:{token:string;toast:ReturnType<typeof useToas
             <div style={{padding:'1rem',background:'var(--bg-2)',border:'1px solid var(--border)',borderRadius:'var(--radius-md)',display:'flex',flexDirection:'column',gap:'0.875rem'}}>
               <p style={{fontWeight:700,fontSize:'0.85rem',color:'var(--txt-1)',marginBottom:'-0.25rem'}}>Preview Settings</p>
               <p style={{fontSize:'0.75rem',color:'var(--txt-3)',lineHeight:1.5}}>Allow non-purchasers to see a short clip before buying.</p>
-              <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1rem'}}>
+              <div className="admin-form-grid" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1rem'}}>
                 <div className="fgroup">
                   <label className="fl">Preview clip URL (optional)</label>
                   <input value={form.previewUrl||''} className="fi" placeholder="YouTube embed or Cloudinary URL" onChange={e=>setForm(p=>({...p,previewUrl:e.target.value}))}/>
@@ -395,7 +395,7 @@ function VideoManager({token,toast}:{token:string;toast:ReturnType<typeof useToa
       {showForm && (
         <div style={{background:'var(--bg-1)',border:'1px solid var(--border)',borderRadius:'var(--radius-xl)',padding:'1.75rem',marginBottom:'1.75rem',display:'flex',flexDirection:'column',gap:'1.125rem',animation:'fadeUp 0.3s ease both'}}>
           <h3 style={{fontFamily:'var(--font-serif)',fontSize:'1.0625rem',fontWeight:700}}>{editing?'Edit':'Add'} Video</h3>
-          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1rem'}}>
+          <div className="admin-form-grid" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1rem'}}>
             <div className="fgroup">
               <label className="fl">Title</label>
               <input value={form.title} className="fi" placeholder="Video title" onChange={e=>setForm(p=>({...p,title:e.target.value,slug:editing?p.slug:slug(e.target.value)}))}/>
@@ -410,7 +410,7 @@ function VideoManager({token,toast}:{token:string;toast:ReturnType<typeof useToa
             <label className="fl">Description</label>
             <textarea value={form.description} className="fi" rows={3} style={{resize:'vertical'}} onChange={e=>setForm(p=>({...p,description:e.target.value}))}/>
           </div>
-          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1rem'}}>
+          <div className="admin-form-grid" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1rem'}}>
             <div className="fgroup">
               <label className="fl">Tags</label>
               <input value={form.tags} className="fi" placeholder="Mindset, Leadership" onChange={e=>setForm(p=>({...p,tags:e.target.value}))}/>
@@ -446,7 +446,7 @@ function VideoManager({token,toast}:{token:string;toast:ReturnType<typeof useToa
             <div style={{padding:'1rem',background:'var(--bg-2)',border:'1px solid var(--border)',borderRadius:'var(--radius-md)',display:'flex',flexDirection:'column',gap:'0.875rem'}}>
               <p style={{fontWeight:700,fontSize:'0.85rem',color:'var(--txt-1)',marginBottom:'-0.25rem'}}>Preview Settings</p>
               <p style={{fontSize:'0.75rem',color:'var(--txt-3)',lineHeight:1.5}}>Allow non-purchasers to see a short clip before buying.</p>
-              <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1rem'}}>
+              <div className="admin-form-grid" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1rem'}}>
                 <div className="fgroup">
                   <label className="fl">Preview clip URL (optional)</label>
                   <input value={form.previewUrl||''} className="fi" placeholder="YouTube embed or Cloudinary URL" onChange={e=>setForm(p=>({...p,previewUrl:e.target.value}))}/>
@@ -940,7 +940,7 @@ function GalleryManager({token,toast}:{token:string;toast:ReturnType<typeof useT
         <p style={{fontWeight:700,fontSize:'0.9375rem',color:'var(--txt-1)'}}>Add New Image</p>
 
         {/* Details */}
-        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1rem'}}>
+        <div className="admin-form-grid" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1rem'}}>
           <div className="fgroup">
             <label className="fl">Title (optional)</label>
             <input value={form.title} onChange={e=>setForm(p=>({...p,title:e.target.value}))} className="fi" placeholder="Mentorship Session 2025"/>

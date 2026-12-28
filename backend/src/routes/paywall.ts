@@ -43,21 +43,21 @@ function getPlans(): Record<PlanId, {
   return {
     academy: {
       id: 'academy', label: 'SCSI Mentorship Academy',
-      amountKobo:   parseInt(process.env.PRICE_ACADEMY_KOBO   || '1500000'),  // ₦15,000
+      amountKobo:   parseInt(process.env.PRICE_ACADEMY_KOBO   || '1000000'),  // ₦10,000
       durationDays: 30,
       description:  'Group coaching, community, curriculum & certificate.',
       badge:        null, includesAllVideos: false,
     },
     '1on1_monthly': {
       id: '1on1_monthly', label: 'One-on-One Mentorship',
-      amountKobo:   parseInt(process.env.PRICE_1ON1_MONTHLY_KOBO || '1500000'), // ₦15,000
+      amountKobo:   parseInt(process.env.PRICE_1ON1_MONTHLY_KOBO || '1000000'), // legacy alias: ₦10,000
       durationDays: 30,
       description:  'Private 1-on-1 coaching — personalized life audit.',
       badge:        'Deep Dive', includesAllVideos: false,
     },
     '1on1_3months': {
       id: '1on1_3months', label: 'One-on-One Coaching — 3 Months',
-      amountKobo:   parseInt(process.env.PRICE_1ON1_3M_KOBO || '4000000'),  // ₦40,000
+      amountKobo:   parseInt(process.env.PRICE_1ON1_3M_KOBO || '1000000'),  // legacy alias: ₦10,000
       durationDays: 90,
       description:  '3 months of 1-on-1 coaching + ALL video categories unlocked.',
       badge:        'Consistency', includesAllVideos: true,
@@ -65,7 +65,7 @@ function getPlans(): Record<PlanId, {
     },
     '1on1_6months': {
       id: '1on1_6months', label: 'One-on-One Coaching — 6 Months',
-      amountKobo:   parseInt(process.env.PRICE_1ON1_6M_KOBO || '6000000'),  // ₦60,000
+      amountKobo:   parseInt(process.env.PRICE_1ON1_6M_KOBO || '1000000'),  // legacy alias: ₦10,000
       durationDays: 180,
       description:  '6 months total transformation + ALL video categories unlocked.',
       badge:        'Legacy Builder', includesAllVideos: true,
@@ -98,7 +98,7 @@ router.get('/plans', (_req, res) => {
   const naira = (k:number) => `₦${(k/100).toLocaleString('en-NG')}`
   res.json({
     success: true,
-    data: Object.values(plans).map(p => ({
+    data: [plans.academy].map(p => ({
       id:              p.id,
       label:           p.label,
       price:           p.amountKobo,

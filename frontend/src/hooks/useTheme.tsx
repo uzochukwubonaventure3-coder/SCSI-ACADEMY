@@ -10,20 +10,19 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: 'dark',
+  theme: 'light',
   toggleTheme: () => {},
-  isDark: true,
+  isDark: false,
 })
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('dark')
+  const [theme, setTheme] = useState<Theme>('light')
 
   useEffect(() => {
     const stored = localStorage.getItem('scsi-theme') as Theme | null
-    if (stored) {
-      setTheme(stored)
-      document.documentElement.classList.toggle('light', stored === 'light')
-    }
+    const resolvedTheme: Theme = stored ?? 'light'
+    setTheme(resolvedTheme)
+    document.documentElement.classList.toggle('light', resolvedTheme === 'light')
   }, [])
 
   const toggleTheme = () => {

@@ -498,16 +498,13 @@ export default function SettingsPage() {
             </div>
             <SettingsGroup>
               {[
-                { id: 'academy', label: 'SCSI Mentorship Academy', price: '₦15,000', desc: '1 month · Group coaching + community', videos: 'Video categories: ₦2,000 each' },
-                { id: '1on1_monthly', label: 'One-on-One Mentorship', price: '₦15,000', desc: '1 month · Private 1-on-1 sessions', videos: 'Video categories: ₦2,000 each' },
-                { id: '1on1_3months', label: '1-on-1 Coaching — 3 Months', price: '₦40,000', desc: '3 months · Save ₦5,000', videos: 'All video categories included' },
-                { id: '1on1_6months', label: '1-on-1 Coaching — 6 Months', price: '₦60,000', desc: '6 months · Best value — Save 33%', videos: 'All video categories included', best: true },
+                { id: 'academy', label: 'SCSI Mentorship', price: '₦10,000', desc: '1 month · Coaching, community and growth resources', videos: 'Mentorship access included' },
               ].map((p, i, arr) => (
                 <div key={p.id} style={{ padding: '1rem', borderBottom: i < arr.length - 1 ? '1px solid var(--border)' : 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', background: p.id === user.plan ? 'rgba(201,162,75,0.05)' : 'transparent' }}>
                   <div style={{ flex: 1 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.2rem' }}>
                       <p style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--txt-1)', margin: 0 }}>{p.label}</p>
-                      {p.best && <span style={{ fontSize: '0.58rem', fontWeight: 800, color: '#080506', background: '#E89B1A', padding: '0.1rem 0.4rem', borderRadius: '4px' }}>BEST VALUE</span>}
+
                       {p.id === user.plan && <span style={{ fontSize: '0.62rem', fontWeight: 700, color: '#50c880', background: 'rgba(80,200,128,0.1)', border: '1px solid rgba(80,200,128,0.3)', borderRadius: '5px', padding: '0.1rem 0.45rem' }}>Current</span>}
                     </div>
                     <p style={{ fontSize: '0.75rem', color: 'var(--txt-3)', margin: 0 }}>{p.desc}</p>

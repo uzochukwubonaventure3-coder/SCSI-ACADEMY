@@ -12,7 +12,7 @@ import { loadPaystack } from '@/utils/paystack'
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
 
 interface Plan {
-  id: 'monthly' | 'quarterly'
+  id: 'monthly' | 'quarterly' | 'academy'
   label: string
   price: number
   displayPrice: string
@@ -89,17 +89,27 @@ export default function PaywallGate({ children }: { children: React.ReactNode })
   useEffect(() => {
     axios.get(`${API}/api/paywall/plans`)
       .then(r => {
-        setPlans(r.data.data)
-        // default to quarterly (best value)
-        setSelected(r.data.data.find((p: Plan) => p.id === 'quarterly') ?? r.data.data[0])
+        const normalized: Plan[] = (r.data.data || []).map((plan: Plan) => ({
+          ...plan,
+          id: 'academy',
+          label: 'SCSI Mentorship',
+          price: 1000000,
+          displayPrice: '₦10,000',
+          description: 'Mentorship, coaching and growth resources.',
+          badge: null,
+          durationDays: 30,
+          durationLabel: '1 month',
+        }))
+        const mentorship = normalized.find((plan: Plan) => plan.id === 'academy') ?? normalized[0]
+        setPlans(normalized)
+        setSelected(mentorship)
       })
       .catch(() => {
         const fallback: Plan[] = [
-          { id: 'monthly',   label: 'Monthly Access',  price: 1000000, displayPrice: '₦10,000', description: 'Full access for 30 days.', badge: null,         durationDays: 30, durationLabel: '30 days' },
-          { id: 'quarterly', label: '3-Month Bundle',  price: 2500000, displayPrice: '₦25,000', description: 'Full access for 3 months — save ₦5,000.', badge: 'Best Value', durationDays: 90, durationLabel: '3 months' },
+          { id: 'academy', label: 'SCSI Mentorship', price: 1000000, displayPrice: '₦10,000', description: 'Mentorship, coaching and growth resources.', badge: null, durationDays: 30, durationLabel: '1 month' },
         ]
         setPlans(fallback)
-        setSelected(fallback[1])
+        setSelected(fallback[0])
       })
   }, [])
 

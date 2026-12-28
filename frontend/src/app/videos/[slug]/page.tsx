@@ -196,12 +196,12 @@ export default function VideoDetailPage() {
 
         {/* ── Breadcrumb ── */}
         <div style={{ background: 'var(--bg-1)', borderBottom: '1px solid var(--border)', padding: '0.75rem 1.25rem' }}>
-          <div className="wrap" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.78rem', color: 'var(--txt-3)' }}>
+          <div className="wrap video-breadcrumb" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.78rem', color: 'var(--txt-3)' }}>
             <Link href="/content" style={{ color: 'var(--txt-3)', textDecoration: 'none' }}>Content Library</Link>
             <ChevronRight size={12}/>
             <Link href="/content" style={{ color: 'var(--txt-3)', textDecoration: 'none' }}>{video.category || 'Videos'}</Link>
             <ChevronRight size={12}/>
-            <span style={{ color: 'var(--txt-1)', fontWeight: 600 }}>{video.title}</span>
+            <span className="video-breadcrumb-title" style={{ color: 'var(--txt-1)', fontWeight: 600 }}>{video.title}</span>
           </div>
         </div>
 

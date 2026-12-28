@@ -46,7 +46,7 @@ export default function TestifyPage() {
               </p>
             </div>
           ) : (
-            <form onSubmit={submit} style={{ background:'var(--bg-2)', border:'1px solid var(--border)', borderRadius:'var(--radius-xl)', padding:'2.5rem', display:'flex', flexDirection:'column', gap:'1.375rem' }}>
+            <form onSubmit={submit} className="testimonial-form" style={{ background:'var(--bg-2)', border:'1px solid var(--border)', borderRadius:'var(--radius-xl)', padding:'2.5rem', display:'flex', flexDirection:'column', gap:'1.375rem' }}>
               <h2 className="h-serif" style={{ fontSize:'1.375rem', fontWeight:700 }}>Your Transformation Story</h2>
 
               {/* Rating */}
@@ -64,7 +64,7 @@ export default function TestifyPage() {
                 </div>
               </div>
 
-              <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'1rem' }}>
+              <div className="testimonial-form-fields" style={{ display:'grid', gridTemplateColumns:'repeat(2,minmax(0,1fr))', gap:'1rem' }}>
                 <div className="fgroup">
                   <label className="fl">Full Name</label>
                   <input name="name" required value={form.name} onChange={handle} className="fi" placeholder="Your name"/>

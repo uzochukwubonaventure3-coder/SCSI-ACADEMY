@@ -1,0 +1,178 @@
+export interface CommunityPhoto {
+  id: number
+  title: string
+  image_url: string
+  alt_text: string
+  category: string
+}
+
+export const communityPhotos: CommunityPhoto[] = [
+  {
+    id: 1,
+    title: 'Student mentorship',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.51.jpeg',
+    alt_text: 'SCSI mentor meeting with a student during community outreach',
+    category: 'Mentorship',
+  },
+  {
+    id: 2,
+    title: 'School outreach team',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.52 (1).jpeg',
+    alt_text: 'SCSI team with students at a school outreach event',
+    category: 'Outreach',
+  },
+  {
+    id: 3,
+    title: 'A classroom full of possibility',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.50.jpeg',
+    alt_text: 'Students gathered together during a school outreach visit',
+    category: 'Outreach',
+  },
+  {
+    id: 4,
+    title: 'Guidance in the classroom',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.52.jpeg',
+    alt_text: 'SCSI ambassador speaking with students in a classroom',
+    category: 'Mentorship',
+  },
+  {
+    id: 5,
+    title: 'Students learning together',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.48.jpeg',
+    alt_text: 'Students attending a group learning session',
+    category: 'Learning',
+  },
+  {
+    id: 6,
+    title: 'A moment of connection',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.47 (1).jpeg',
+    alt_text: 'Students taking part in an outdoor community event',
+    category: 'Outreach',
+  },
+  {
+    id: 7,
+    title: 'Student voices matter',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.49.jpeg',
+    alt_text: 'Student participating in a school mentoring session',
+    category: 'Mentorship',
+  },
+  {
+    id: 8,
+    title: 'Learning with confidence',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.52 (3).jpeg',
+    alt_text: 'Student writing during a classroom learning session',
+    category: 'Learning',
+  },
+  {
+    id: 9,
+    title: 'Students at the centre',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.47.jpeg',
+    alt_text: 'Students listening together during an outreach event',
+    category: 'Outreach',
+  },
+  {
+    id: 10,
+    title: 'Learning through community',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.47 (2).jpeg',
+    alt_text: 'Students gathered beneath a tree during community outreach',
+    category: 'Outreach',
+  },
+  {
+    id: 11,
+    title: 'A student’s perspective',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.48 (1).jpeg',
+    alt_text: 'Student taking part in a school-based learning activity',
+    category: 'Learning',
+  },
+  {
+    id: 12,
+    title: 'A room ready to learn',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.48 (2).jpeg',
+    alt_text: 'Students gathered for a school learning session',
+    category: 'Learning',
+  },
+  {
+    id: 13,
+    title: 'Every student has a story',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.49 (1).jpeg',
+    alt_text: 'Student during a school community visit',
+    category: 'Mentorship',
+  },
+  {
+    id: 14,
+    title: 'Growing together',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.49 (2).jpeg',
+    alt_text: 'Students sharing a moment during an outreach visit',
+    category: 'Outreach',
+  },
+  {
+    id: 15,
+    title: 'A community of learners',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.50 (1).jpeg',
+    alt_text: 'Students gathered together at a school event',
+    category: 'Outreach',
+  },
+  {
+    id: 16,
+    title: 'Encouraging young leaders',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.50 (2).jpeg',
+    alt_text: 'Students taking part in a community learning event',
+    category: 'Outreach',
+  },
+  {
+    id: 17,
+    title: 'Learning side by side',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.51 (1).jpeg',
+    alt_text: 'Students listening during a learning session',
+    category: 'Learning',
+  },
+  {
+    id: 18,
+    title: 'A mentor in the room',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.51 (2).jpeg',
+    alt_text: 'SCSI ambassador engaging with students in a classroom',
+    category: 'Mentorship',
+  },
+  {
+    id: 19,
+    title: 'Young people, bright futures',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.52 (2).jpeg',
+    alt_text: 'Students celebrating together at a school outreach event',
+    category: 'Outreach',
+  },
+  {
+    id: 20,
+    title: 'Building confidence through learning',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.52 (4).jpeg',
+    alt_text: 'Student taking part in a classroom learning activity',
+    category: 'Learning',
+  },
+  {
+    id: 21,
+    title: 'Students learning together',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.53.jpeg',
+    alt_text: 'Students gathered during a school learning session',
+    category: 'Learning',
+  },
+  {
+    id: 22,
+    title: 'Encouraging every voice',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.53 (1).jpeg',
+    alt_text: 'Student participating in a group learning activity',
+    category: 'Mentorship',
+  },
+  {
+    id: 23,
+    title: 'A school community in action',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.53 (2).jpeg',
+    alt_text: 'Students taking part in a school outreach visit',
+    category: 'Outreach',
+  },
+  {
+    id: 24,
+    title: 'Making room for growth',
+    image_url: '/WhatsApp Image 2026-12-17 at 19.12.54.jpeg',
+    alt_text: 'Students gathered for a community learning event',
+    category: 'Outreach',
+  },
+]

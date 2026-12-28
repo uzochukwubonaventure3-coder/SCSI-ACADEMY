@@ -11,6 +11,7 @@ export type InquiryType =
   | 'Performance Coaching'
   | 'Trauma Counseling'
   | 'Speaking Engagement'
+  | 'Partnership'
   | 'General Inquiry'
 
 export interface ContactFormData {

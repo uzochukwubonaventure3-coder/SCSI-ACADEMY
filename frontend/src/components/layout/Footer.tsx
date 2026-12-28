@@ -2,36 +2,22 @@
 import Link from 'next/link'
 import { Mail, Phone, ArrowRight, ChevronDown } from 'lucide-react'
 import { useState } from 'react'
-import axios from 'axios'
-
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
 
 export default function Footer() {
-  const [email,   setEmail]   = useState('')
-  const [subMsg,  setSubMsg]  = useState('')
-  const [open,    setOpen]    = useState<string | null>(null)
+  const [open, setOpen] = useState<string | null>(null)
   const year = new Date().getFullYear()
 
   const toggle = (key: string) => setOpen(o => o === key ? null : key)
-
-  const handleSubscribe = async (e: React.FormEvent) => {
-    e.preventDefault()
-    try {
-      await axios.post(`${API}/api/newsletter`, { email })
-      setSubMsg('Subscribed! Mindset Audits incoming.'); setEmail('')
-    } catch { setSubMsg('Already subscribed or error.') }
-  }
 
   const sections = [
     {
       key: 'navigate', title: 'Navigate',
       links: [
-        { href:'/',          label:'Home'        },
-        { href:'/about',     label:'About'       },
-        { href:'/services',  label:'Services'    },
-        { href:'/content',   label:'Content'     },
-        { href:'/gallery',   label:'Gallery'     },
-        { href:'/contact',   label:'Contact'     },
+        { href:'/',          label:'Home'     },
+        { href:'/about',     label:'About'    },
+        { href:'/services',  label:'Services' },
+        { href:'/gallery',   label:'Gallery'  },
+        { href:'/contact',   label:'Contact'  },
       ],
     },
     {
@@ -48,27 +34,6 @@ export default function Footer() {
 
   return (
     <footer style={{ background: 'var(--bg-1)', borderTop: '1px solid var(--border)' }}>
-
-      {/* Newsletter strip */}
-      <div style={{ background: 'linear-gradient(135deg,#1A0808 0%,#2E1010 50%,#1A0808 100%)', borderBottom: '1px solid rgba(201,168,76,0.15)', padding: 'clamp(2rem,4vw,3.5rem) 1.25rem' }}>
-        <div className="wrap" style={{ maxWidth: '560px', textAlign: 'center' }}>
-          <p className="eyebrow" style={{ justifyContent: 'center' }}>The Refinery Newsletter</p>
-          <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.25rem,3vw,1.75rem)', fontWeight: 700, color: '#F5EDD8', marginBottom: '0.375rem' }}>
-            Weekly Mindset Audits
-          </h3>
-          <p style={{ color: '#9A7860', fontSize: '0.875rem', marginBottom: '1.5rem' }}>
-            Surgical insights for high-achievers. No fluff.
-          </p>
-          <form onSubmit={handleSubscribe} style={{ display: 'flex', gap: 0, maxWidth: '400px', margin: '0 auto' }}>
-            <input type="email" value={email} required onChange={e => setEmail(e.target.value)} placeholder="your@email.com"
-              style={{ flex: 1, padding: '0.8125rem 1rem', background: 'rgba(255,255,255,0.07)', border: '1.5px solid rgba(201,168,76,0.25)', borderRight: 'none', borderRadius: '8px 0 0 8px', color: '#F5EDD8', fontFamily: 'var(--font-sans)', fontSize: '0.875rem', outline: 'none', minWidth: 0 }}/>
-            <button type="submit" style={{ padding: '0.8125rem 1rem', background: 'var(--gold)', color: '#0D0A0A', fontFamily: 'var(--font-sans)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', border: 'none', borderRadius: '0 8px 8px 0', cursor: 'pointer', whiteSpace: 'nowrap' }}>
-              Subscribe
-            </button>
-          </form>
-          {subMsg && <p style={{ marginTop: '0.625rem', fontSize: '0.78rem', color: 'var(--gold)' }}>{subMsg}</p>}
-        </div>
-      </div>
 
       {/* Main grid */}
       <div className="wrap" style={{ padding: 'clamp(1.75rem,4vw,3rem) 1.25rem 1.5rem' }}>
@@ -134,11 +99,11 @@ export default function Footer() {
               Take Action <ChevronDown size={13} style={{ transform: open === 'cta' ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s', color: 'var(--txt-3)' }}/>
             </button>
             <div className={`footer-links${open === 'cta' ? ' open' : ''}`} style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
-              <Link href="/refinery" className="btn btn-gold" style={{ textDecoration: 'none', justifyContent: 'center', fontSize: '0.75rem' }}>
-                Enter the Refinery <ArrowRight size={12}/>
-              </Link>
-              <Link href="/login" className="btn btn-ghost" style={{ textDecoration: 'none', justifyContent: 'center', fontSize: '0.75rem' }}>
-                Member Login
+              <a href="https://wa.me/2349018053015?text=Hello%20SCSI%20Academy%2C%20I%27d%20like%20to%20book%20a%20session." target="_blank" rel="noopener noreferrer" className="btn btn-gold" style={{ textDecoration: 'none', justifyContent: 'center', fontSize: '0.75rem' }}>
+                Book a session <ArrowRight size={12}/>
+              </a>
+              <Link href="/about" className="btn btn-ghost" style={{ textDecoration: 'none', justifyContent: 'center', fontSize: '0.75rem' }}>
+                Learn about SCSI
               </Link>
               <a href="https://wa.me/2349018053015" target="_blank" rel="noopener noreferrer"
                 style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', padding: '0.625rem', borderRadius: '8px', border: '1.5px solid var(--border)', color: 'var(--txt-3)', fontSize: '0.75rem', fontWeight: 600, textDecoration: 'none', transition: 'all 0.2s' }}

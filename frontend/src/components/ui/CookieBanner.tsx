@@ -22,7 +22,7 @@ export default function CookieBanner() {
   if (!show) return null
 
   return (
-    <div style={{
+    <div className="cookie-banner" style={{
       position: 'fixed', bottom: '1.5rem', left: '50%',
       transform: 'translateX(-50%)',
       zIndex: 998,
@@ -53,7 +53,10 @@ export default function CookieBanner() {
           Accept All
         </button>
       </div>
-      <style>{`@keyframes slideUp{from{opacity:0;transform:translateX(-50%) translateY(16px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}`}</style>
+      <style>{`
+        @keyframes slideUp{from{opacity:0;transform:translateX(-50%) translateY(16px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+        @media(max-width:767px){.cookie-banner{bottom:calc(5.5rem + env(safe-area-inset-bottom))!important}}
+      `}</style>
     </div>
   )
 }

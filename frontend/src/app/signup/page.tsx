@@ -61,24 +61,32 @@ function SignupPageContent() {
   useEffect(() => {
     if (hasAccess) { router.replace('/content'); return }
     axios.get(`${API}/api/paywall/plans`).then(r => {
-      const data: Plan[] = r.data.data
+      const data: Plan[] = (r.data.data || []).filter((p: Plan) => p.id === 'academy').map((p: Plan) => ({
+        ...p,
+        price: 1000000,
+        displayPrice: '₦10,000',
+        label: 'SCSI Mentorship',
+        description: 'Mentorship, coaching, community and growth resources.',
+        durationDays: 30,
+        durationLabel: '1 Month',
+      }))
+      if (data.length === 0) {
+        data.push({ id:'academy', label:'SCSI Mentorship', price:1000000, displayPrice:'₦10,000', description:'Mentorship, coaching, community and growth resources.', badge:null, savingsBadge:null, durationDays:30, durationLabel:'1 Month', includesAllVideos:false })
+      }
       setPlans(data)
       // Pre-select plan from URL (?plan=1on1_6months) or default to best value
-      const matchedPlan = planFromUrl ? data.find((p: Plan) => p.id === planFromUrl) : null
-      const defaultPlan = data.find((p: Plan) => p.id === '1on1_6months') ?? data[0]
+      const matchedPlan = planFromUrl ? data.find((p: Plan) => p.id === 'academy') : null
+      const defaultPlan = data.find((p: Plan) => p.id === 'academy') ?? data[0]
       const chosenPlan  = matchedPlan ?? defaultPlan
       setSelected(chosenPlan)
       // If plan came from URL, jump straight to account details step
       if (planFromUrl && matchedPlan) setStep('details')
     }).catch(() => {
       const fallback: Plan[] = [
-        { id:'academy',       label:'SCSI Mentorship Academy',         price:1500000, displayPrice:'₦15,000', description:'Group coaching + community.',                           badge:null,           savingsBadge:null,              durationDays:30,  durationLabel:'1 Month',  includesAllVideos:false },
-        { id:'1on1_monthly',  label:'One-on-One Mentorship',           price:1500000, displayPrice:'₦15,000', description:'Private 1-on-1 coaching.',                              badge:'Deep Dive',    savingsBadge:null,              durationDays:30,  durationLabel:'1 Month',  includesAllVideos:false },
-        { id:'1on1_3months',  label:'One-on-One Coaching — 3 Months',  price:4000000, displayPrice:'₦40,000', description:'3 months + all video categories unlocked.',              badge:'Consistency',  savingsBadge:'Save ₦5,000',     durationDays:90,  durationLabel:'3 Months', includesAllVideos:true  },
-        { id:'1on1_6months',  label:'One-on-One Coaching — 6 Months',  price:6000000, displayPrice:'₦60,000', description:'Total transformation + all video categories for free.',  badge:'Legacy Builder',savingsBadge:'BEST VALUE — Save 33%', durationDays:180, durationLabel:'6 Months', includesAllVideos:true  },
+        { id:'academy', label:'SCSI Mentorship', price:1000000, displayPrice:'₦10,000', description:'Mentorship, coaching, community and growth resources.', badge:null, savingsBadge:null, durationDays:30, durationLabel:'1 Month', includesAllVideos:false },
       ]
       setPlans(fallback)
-      setSelected(fallback[3])
+      setSelected(fallback[0])
     })
   }, [hasAccess, router])
 

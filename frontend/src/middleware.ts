@@ -1,27 +1,27 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
-// Routes that require a valid access token
-const PROTECTED = ['/content', '/settings', '/admin']
+// Backend-only features are excluded while this project is deployed as a public frontend.
+const FRONTEND_ONLY_DISABLED = [
+  '/admin', '/content', '/settings', '/notifications', '/signup', '/login',
+  '/forgot-password', '/reset-password', '/verify-email', '/refinery', '/videos',
+]
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
+  const disabled = FRONTEND_ONLY_DISABLED.some(path => pathname === path || pathname.startsWith(`${path}/`))
 
-  const isProtected = PROTECTED.some(p => pathname.startsWith(p))
-  if (!isProtected) return NextResponse.next()
-
-  // Check for token in cookie (we'll also set it there on login)
-  const token = request.cookies.get('scsi_access_token')?.value
-
-  if (!token) {
-    const loginUrl = new URL('/login', request.url)
-    loginUrl.searchParams.set('next', pathname)
-    return NextResponse.redirect(loginUrl)
+  if (disabled) {
+    return NextResponse.redirect(new URL('/', request.url))
   }
 
   return NextResponse.next()
 }
 
 export const config = {
-  matcher: ['/content/:path*', '/settings/:path*', '/admin/:path*'],
+  matcher: [
+    '/admin/:path*', '/content/:path*', '/settings/:path*', '/notifications/:path*',
+    '/signup/:path*', '/login/:path*', '/forgot-password/:path*', '/reset-password/:path*',
+    '/verify-email/:path*', '/refinery/:path*', '/videos/:path*',
+  ],
 }

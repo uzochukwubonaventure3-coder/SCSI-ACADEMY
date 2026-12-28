@@ -1,21 +1,9 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
-import { Libre_Baskerville, DM_Sans } from 'next/font/google'
 import '@/styles/globals.css'
 import { ThemeProvider }  from '@/hooks/useTheme'
-import { AccessProvider } from '@/hooks/useAccess'
 import { ToastProvider }  from '@/components/ui/Toast'
-import AuthGate           from '@/components/AuthGate'
 import ClientShell        from '@/components/layout/ClientShell'
-
-const serif = Libre_Baskerville({
-  subsets: ['latin'], variable: '--font-serif',
-  weight: ['400', '700'], style: ['normal', 'italic'], display: 'swap',
-})
-const sans = DM_Sans({
-  subsets: ['latin'], variable: '--font-sans',
-  weight: ['300', '400', '500', '600', '700'], display: 'swap',
-})
 
 export const metadata: Metadata = {
   title:       { default: 'SCSI Academy — Engineering Balanced Giants', template: '%s | SCSI Academy' },
@@ -33,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="light" suppressHydrationWarning>
       <head>
         {/* Paystack inline.js — loaded globally so it's available on ALL pages */}
         <Script
@@ -41,15 +29,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           strategy="beforeInteractive"
         />
       </head>
-      <body className={`${serif.variable} ${sans.variable}`}>
+      <body>
         <ThemeProvider>
-          <AccessProvider>
-            <ToastProvider>
-              <AuthGate>
-                <ClientShell>{children}</ClientShell>
-              </AuthGate>
-            </ToastProvider>
-          </AccessProvider>
+          <ToastProvider>
+            <ClientShell>{children}</ClientShell>
+          </ToastProvider>
         </ThemeProvider>
       </body>
     </html>

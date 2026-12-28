@@ -139,7 +139,7 @@ export default function RefineryPage() {
       >
         <div style={{ position: 'absolute', top: '-20%', right: '-5%', width: '500px', height: '500px', border: '1px solid rgba(212,175,55,0.08)', borderRadius: '50%', pointerEvents: 'none' }} />
 
-        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '4rem 1.5rem 5rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '4rem', alignItems: 'center' }}>
+        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '4rem 1.5rem 5rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 'clamp(2rem, 6vw, 4rem)', alignItems: 'center' }}>
           <div>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.625rem', marginBottom: '1.25rem', padding: '0.375rem 0.875rem', background: 'rgba(212,175,55,0.12)', border: '1px solid rgba(212,175,55,0.3)' }}>
               <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#D4AF37', display: 'inline-block', animation: 'pulse 1.5s ease-in-out infinite' }} />
@@ -188,7 +188,7 @@ export default function RefineryPage() {
 
       {/* Form */}
       <section className="section" style={{ background: 'var(--bg-0)' }}>
-        <div style={{ maxWidth: '720px', margin: '0 auto' }}>
+        <div className="refinery-form-wrap" style={{ maxWidth: '720px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', fontWeight: 900, marginBottom: '0.75rem' }}>
               Registration Form
@@ -198,7 +198,7 @@ export default function RefineryPage() {
             </p>
           </div>
 
-          <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', padding: '3rem', background: 'var(--bg-2)', border: '1px solid var(--border)' }}>
+          <form onSubmit={submit} className="refinery-form" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', padding: '3rem', background: 'var(--bg-2)', border: '1px solid var(--border)' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem' }}>
               <div>
                 <label style={labelStyle}>Full Name</label>

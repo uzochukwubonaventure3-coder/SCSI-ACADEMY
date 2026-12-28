@@ -51,7 +51,7 @@ export default function AboutPage() {
           <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,320px),1fr))', gap:'4rem', alignItems:'center' }}>
 
             {/* Photo card */}
-            <div className="sr" style={{ position:'relative', maxWidth:'380px', margin:'0 auto' }}>
+            <div className="sr founder-photo-card" style={{ position:'relative', maxWidth:'380px', margin:'0 auto' }}>
               {/* Offset frame */}
               <div style={{ position:'absolute', top:'-12px', left:'-12px', right:'12px', bottom:'12px', border:'1px solid rgba(201,162,75,0.2)', borderRadius:'20px', zIndex:0, pointerEvents:'none' }}/>
               {/* Photo */}
@@ -79,7 +79,7 @@ export default function AboutPage() {
                 </div>
               </div>
               {/* Floating badge */}
-              <div style={{ position:'absolute', top:'1.25rem', right:'-1rem', zIndex:2, background:'var(--gold)', color:'#080506', padding:'0.5rem 0.875rem', borderRadius:'var(--radius-sm)', fontSize:'0.65rem', fontWeight:700, letterSpacing:'0.1em', textTransform:'uppercase', boxShadow:'0 4px 16px rgba(201,162,75,0.4)', whiteSpace:'nowrap' }}>
+              <div className="founder-photo-badge" style={{ position:'absolute', top:'1.25rem', right:'-1rem', zIndex:2, background:'var(--gold)', color:'#080506', padding:'0.5rem 0.875rem', borderRadius:'var(--radius-sm)', fontSize:'0.65rem', fontWeight:700, letterSpacing:'0.1em', textTransform:'uppercase', boxShadow:'0 4px 16px rgba(201,162,75,0.4)', whiteSpace:'nowrap' }}>
                 Certified Counselor
               </div>
             </div>
@@ -112,7 +112,7 @@ export default function AboutPage() {
 
               <div className="sr d4" style={{ display:'flex', gap:'0.875rem', flexWrap:'wrap' }}>
                 <Link href="/services" className="btn btn-gold" style={{ textDecoration:'none' }}>Our Services <ArrowRight size={14}/></Link>
-                <Link href="/contact" className="btn btn-ghost" style={{ textDecoration:'none' }}>Book a Session</Link>
+                <a href="https://wa.me/2349018053015?text=Hello%20SCSI%20Academy%2C%20I%27d%20like%20to%20book%20a%20session." target="_blank" rel="noopener noreferrer" className="btn btn-ghost" style={{ textDecoration:'none' }}>Book a Session</a>
               </div>
             </div>
           </div>

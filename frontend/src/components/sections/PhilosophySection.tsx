@@ -38,8 +38,12 @@ export default function PhilosophySection() {
                 "Good mentorship helps you understand where you are, decide where you want to go, and take the next step with confidence."
               </p>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', borderTop: '1px solid var(--border)', paddingTop: '1rem' }}>
-                <div aria-hidden="true" style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'var(--gold-dim)', border: '1px solid rgba(201,162,75,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: 'var(--gold)', fontWeight: 700 }}>
-                  S
+                <div style={{ width: '44px', height: '44px', borderRadius: '50%', overflow: 'hidden', border: '1px solid rgba(201,162,75,0.35)', background: 'var(--gold-dim)', flexShrink: 0 }}>
+                  <img
+                    src="/coach-photo.jpg"
+                    alt="Eze Tochukwu Precious, Founder of SCSI Academy"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 18%' }}
+                  />
                 </div>
                 <div>
                   <p style={{ fontWeight: 700, fontSize: '0.875rem' }}>Eze Tochukwu Precious</p>

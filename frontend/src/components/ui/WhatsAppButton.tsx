@@ -12,7 +12,7 @@ export default function WhatsAppButton() {
   return (
     <>
       <a
-        href="https://wa.me/2349018053015?text=Hi%20Coach%20Precious%2C%20I%20found%20SCSI%20Academy%20and%20I%27d%20like%20to%20know%20more."
+        href={`https://wa.me/2349018053015?text=${encodeURIComponent('Hello Coach Precious, I would like help choosing the right mentorship or coaching support for me.')}`}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"

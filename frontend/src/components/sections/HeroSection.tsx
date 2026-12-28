@@ -18,7 +18,7 @@ export default function HeroSection() {
           </p>
           <div className="public-hero-actions anim-up d3">
             <a
-              href="https://wa.me/2349018053015?text=Hello%20SCSI%20Academy%2C%20I%27d%20like%20to%20ask%20about%20mentorship."
+              href={`https://wa.me/2349018053015?text=${encodeURIComponent('Hello Coach Precious, I would like to ask about one-to-one mentorship and guidance.')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-gold"

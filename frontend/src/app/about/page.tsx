@@ -112,7 +112,7 @@ export default function AboutPage() {
 
               <div className="sr d4" style={{ display:'flex', gap:'0.875rem', flexWrap:'wrap' }}>
                 <Link href="/services" className="btn btn-gold" style={{ textDecoration:'none' }}>Our Services <ArrowRight size={14}/></Link>
-                <a href="https://wa.me/2349018053015?text=Hello%20SCSI%20Academy%2C%20I%27d%20like%20to%20book%20a%20session." target="_blank" rel="noopener noreferrer" className="btn btn-ghost" style={{ textDecoration:'none' }}>Book a Session</a>
+                <a href={`https://wa.me/2349018053015?text=${encodeURIComponent('Hello Coach Precious, I would like to book a session after learning more about SCSI Academy.')}`} target="_blank" rel="noopener noreferrer" className="btn btn-ghost" style={{ textDecoration:'none' }}>Book a Session</a>
               </div>
             </div>
           </div>

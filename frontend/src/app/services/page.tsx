@@ -50,7 +50,7 @@ export default function ServicesPage() {
             At SCSI Academy, we don't provide "advice"; we provide Architectural Solutions — precision-engineered to move you from effort to results.
           </p>
 
-          <a href="https://wa.me/2349018053015?text=Hello%20SCSI%20Academy%2C%20I%27d%20like%20to%20join%20the%20mentorship%20program%20for%20N10%2C000." target="_blank" rel="noopener noreferrer" className="btn btn-gold" style={{ textDecoration: 'none' }}>
+          <a href={`https://wa.me/2349018053015?text=${encodeURIComponent('Hello Coach Precious, I would like to join the mentorship program for 10,000 naira.')}`} target="_blank" rel="noopener noreferrer" className="btn btn-gold" style={{ textDecoration: 'none' }}>
             Book a session — ₦10,000
           </a>
         </div>

@@ -29,7 +29,7 @@ export default function ServicesPreview() {
         {/* Grid */}
         <div className="services-preview-grid" style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(min(100%,280px),1fr))', gap:'1.125rem' }}>
           {services.map(s => (
-            <a key={s.id} href={`https://wa.me/2349018053015?text=${encodeURIComponent(`Hello SCSI Academy, I would like to book a session for ${s.title}.`)}`} target="_blank" rel="noopener noreferrer" style={{ textDecoration:'none', display:'block' }}>
+            <a key={s.id} href={`https://wa.me/2349018053015?text=${encodeURIComponent(`Hello Coach Precious, I would like to book a session for ${s.title}.`)}`} target="_blank" rel="noopener noreferrer" style={{ textDecoration:'none', display:'block' }}>
               <div className="card" style={{ padding:'1.75rem', height:'100%', display:'flex', flexDirection:'column', gap:'1rem', cursor:'pointer' }}>
                 {/* Icon + badge row */}
                 <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between' }}>

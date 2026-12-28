@@ -78,7 +78,7 @@ export default function ContactPage() {
               <p>Send a simple WhatsApp message and tell us what you want to work on.</p>
             </div>
             <a
-              href="https://wa.me/2349018053015?text=Hello%20SCSI%20Academy%2C%20I%27d%20like%20to%20book%20a%20session."
+              href={`https://wa.me/2349018053015?text=${encodeURIComponent('Hello Coach Precious, I am not sure which service is right for me. Please help me choose the best next step.')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-gold"

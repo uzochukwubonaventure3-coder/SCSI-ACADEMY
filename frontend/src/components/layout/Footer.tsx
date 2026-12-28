@@ -51,7 +51,7 @@ export default function Footer() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
               {[
                 { icon: <Mail size={12}/>, text: 'Email Us', href: 'mailto:preciouseze156@gmail.com' },
-                { icon: <Phone size={12}/>, text: '+234 901 805 3015', href: 'https://wa.me/2349018053015' },
+                { icon: <Phone size={12}/>, text: '+234 901 805 3015', href: `https://wa.me/2349018053015?text=${encodeURIComponent('Hello Coach Precious, I would like to contact SCSI Academy about your mentorship and counseling services.')}` },
               ].map(({ icon, text, href }) => (
                 <a key={text} href={href} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', color: 'var(--txt-3)', fontSize: '0.78rem', textDecoration: 'none', transition: 'color 0.2s' }}
                   onMouseEnter={e => e.currentTarget.style.color = 'var(--gold)'}
@@ -99,13 +99,13 @@ export default function Footer() {
               Take Action <ChevronDown size={13} style={{ transform: open === 'cta' ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s', color: 'var(--txt-3)' }}/>
             </button>
             <div className={`footer-links${open === 'cta' ? ' open' : ''}`} style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
-              <a href="https://wa.me/2349018053015?text=Hello%20SCSI%20Academy%2C%20I%27d%20like%20to%20book%20a%20session." target="_blank" rel="noopener noreferrer" className="btn btn-gold" style={{ textDecoration: 'none', justifyContent: 'center', fontSize: '0.75rem' }}>
+              <a href={`https://wa.me/2349018053015?text=${encodeURIComponent('Hello Coach Precious, I would like to book a mentorship or coaching session.')}`} target="_blank" rel="noopener noreferrer" className="btn btn-gold" style={{ textDecoration: 'none', justifyContent: 'center', fontSize: '0.75rem' }}>
                 Book a session <ArrowRight size={12}/>
               </a>
               <Link href="/about" className="btn btn-ghost" style={{ textDecoration: 'none', justifyContent: 'center', fontSize: '0.75rem' }}>
                 Learn about SCSI
               </Link>
-              <a href="https://wa.me/2349018053015" target="_blank" rel="noopener noreferrer"
+              <a href={`https://wa.me/2349018053015?text=${encodeURIComponent('Hello Coach Precious, I am interested in learning more about SCSI Academy and its mentorship services.')}`} target="_blank" rel="noopener noreferrer"
                 style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', padding: '0.625rem', borderRadius: '8px', border: '1.5px solid var(--border)', color: 'var(--txt-3)', fontSize: '0.75rem', fontWeight: 600, textDecoration: 'none', transition: 'all 0.2s' }}
                 onMouseEnter={e => { e.currentTarget.style.borderColor='rgba(37,211,102,0.5)'; e.currentTarget.style.color='#25D366' }}
                 onMouseLeave={e => { e.currentTarget.style.borderColor='var(--border)'; e.currentTarget.style.color='var(--txt-3)' }}>

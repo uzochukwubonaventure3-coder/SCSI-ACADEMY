@@ -34,7 +34,7 @@ export default function RefineryBanner() {
           <Link href="/refinery" className="btn btn-gold" style={{ padding: '0.9375rem 2.25rem', fontSize: '0.875rem', textDecoration: 'none' }}>
             Secure My Seat <ArrowRight size={15}/>
           </Link>
-          <a href="https://wa.me/2349018053015" target="_blank" rel="noopener noreferrer"
+          <a href={`https://wa.me/2349018053015?text=${encodeURIComponent('Hello Coach Precious, I want to join the SCSI Refinery mentorship cohort and receive updates about the next session.')}`} target="_blank" rel="noopener noreferrer"
             style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.9375rem 2.25rem', background: 'transparent', color: '#F0E6D0', border: '1.5px solid rgba(240,230,208,0.25)', borderRadius: 'var(--radius-sm)', fontSize: '0.875rem', fontWeight: 600, textDecoration: 'none', transition: 'all 0.25s' }}
             onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(240,230,208,0.6)'; e.currentTarget.style.background = 'rgba(240,230,208,0.05)' }}
             onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(240,230,208,0.25)'; e.currentTarget.style.background = 'transparent' }}>

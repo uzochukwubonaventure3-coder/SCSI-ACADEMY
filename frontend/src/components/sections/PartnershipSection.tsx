@@ -21,7 +21,7 @@ export default function PartnershipSection() {
             <p style={{ color: 'var(--txt-2)', lineHeight: 1.85, maxWidth: '560px', marginBottom: '1.75rem' }}>
               We collaborate with schools, organizations and communities to deliver practical counseling, leadership development and outreach that reaches people where it matters.
             </p>
-            <a href="https://wa.me/2349018053015?text=Hello%20SCSI%20Academy%2C%20I%27d%20like%20to%20discuss%20a%20partnership." target="_blank" rel="noopener noreferrer" className="btn btn-gold" style={{ width:'100%', justifyContent:'center', maxWidth:'260px' }}>
+            <a href={`https://wa.me/2349018053015?text=${encodeURIComponent('Hello Coach Precious, I would like to discuss a partnership or outreach opportunity with SCSI Academy.')}`} target="_blank" rel="noopener noreferrer" className="btn btn-gold" style={{ width:'100%', justifyContent:'center', maxWidth:'260px' }}>
               Discuss a partnership <ArrowRight size={15} />
             </a>
           </div>

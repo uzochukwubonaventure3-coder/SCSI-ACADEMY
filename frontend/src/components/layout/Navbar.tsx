@@ -134,7 +134,7 @@ export default function Navbar() {
                   )}
                 </div>
               ) : (
-                <a href="https://wa.me/2349018053015?text=Hello%20SCSI%20Academy%2C%20I%27d%20like%20to%20book%20a%20session." target="_blank" rel="noopener noreferrer" className="btn btn-gold btn-sm nav-desktop-cta">Book a session</a>
+                <a href={`https://wa.me/2349018053015?text=${encodeURIComponent('Hello Coach Precious, I would like to book a mentorship or coaching session.')}`} target="_blank" rel="noopener noreferrer" className="btn btn-gold btn-sm nav-desktop-cta">Book a session</a>
               )}
               <button onClick={toggleTheme} className="btn btn-icon theme-toggle" aria-label="Theme">
                 {isDark ? <Sun size={15}/> : <Moon size={15}/>}
@@ -184,7 +184,7 @@ export default function Navbar() {
               <button onClick={handleLogout} className="btn btn-ghost" style={{ color:'#e07070', borderColor:'rgba(220,60,60,0.3)' }}>Sign Out</button>
             </>
           ) : (
-            <a href="https://wa.me/2349018053015?text=Hello%20SCSI%20Academy%2C%20I%27d%20like%20to%20book%20a%20session." target="_blank" rel="noopener noreferrer" className="btn btn-gold">Book a session</a>
+            <a href={`https://wa.me/2349018053015?text=${encodeURIComponent('Hello Coach Precious, I would like to book a mentorship or coaching session.')}`} target="_blank" rel="noopener noreferrer" className="btn btn-gold">Book a session</a>
           )}
         </div>
       </nav>

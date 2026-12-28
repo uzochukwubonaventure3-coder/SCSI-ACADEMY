@@ -112,7 +112,7 @@ export default function RefineryPage() {
           </div>
 
           <a
-            href="https://wa.me/2349018053015"
+            href={`https://wa.me/2349018053015?text=${encodeURIComponent('Hello Coach Precious, I am interested in the SCSI Refinery private mentorship channel and would like to receive the next cohort details.')}`}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-gold"
